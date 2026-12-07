@@ -1,6 +1,10 @@
+substitutions:
+  device_name: "bathroom-fan"
+  friendly_name: "Bathroom Fan"
+
 esphome:
-  name: !secret device_name
-  friendly_name: !secret friendly_name
+  name: ${device_name}
+  friendly_name: ${friendly_name}
 
 esp32:
   board: nodemcu-32s

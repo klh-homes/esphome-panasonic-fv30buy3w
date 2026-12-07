@@ -1,6 +1,7 @@
 # ESPHome
 .esphome/
 secrets.yaml
+fan-*.yaml
 
 # Python
 __pycache__/

@@ -58,12 +58,18 @@ ESP32 GND ───── Host GND (white)
 2. Install ESPHome: `pipx install esphome`
 3. Create `secrets.yaml`:
    ```yaml
-   device_name: "your-device-name"
-   friendly_name: "Your Device Name"
    wifi_ssid: "your-wifi-ssid"
    wifi_password: "your-wifi-password"
    ```
-4. To change the GPIO pin, edit `pin: 23` in `fan.yaml`
+4. Customize `device_name`, `friendly_name`, or `pin` in `fan.yaml` as needed. For multiple units, create a per-device file (e.g. `fan-main.yaml`, gitignored by `fan-*.yaml`) overriding `substitutions`:
+   ```yaml
+   substitutions:
+     device_name: "main-bathroom-fan"
+     friendly_name: "Main Bathroom Fan"
+
+   packages:
+     base: !include fan.yaml
+   ```
 
 ### 3. Flash
 
@@ -127,7 +133,7 @@ Version: 0.1.1
 
 ```
 ├── fan.yaml                             # ESPHome configuration
-├── secrets.yaml                         # WiFi & device credentials (not tracked)
+├── secrets.yaml                         # WiFi credentials (not tracked)
 ├── poc/poc.ino                          # Arduino PoC sketch
 ├── components/panasonic_fv30buy3w/      # ESPHome custom component
 │   ├── __init__.py
